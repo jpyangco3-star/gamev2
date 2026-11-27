@@ -1,0 +1,16 @@
+BARANGAY MAYHEM: THE LOST FIESTA - HOW TO PLAY
+==============================================
+1. Right-click the zip -> "Extract All..." -> Extract. (Don't run it from inside the zip.)
+2. Open the extracted "Barangay-Mayhem" folder and double-click  START BARANGAY MAYHEM
+   - If Windows Firewall asks: tick "Private networks" -> "Allow access".
+   - A black window opens. KEEP IT OPEN. Your browser opens the HOST SCREEN.
+   - The black window will NOT close by itself: if anything goes wrong, it shows the message.
+     Screenshot it and send it.
+3. Put the host screen on the TV/projector, press F for fullscreen, click once for sound.
+4. Players scan the QR code with their phone camera, type a name and pick a character.
+   Phones must be on the SAME Wi-Fi as this computer (or this computer's Mobile Hotspot).
+5. Press SPACE to start. SPACE also goes to the next screen.
+
+Host keys: Space next/end mini-game | P pause | C chaos event | F fullscreen | M mute | V voice | H hide bar
+To stop: close the black window. Scores are saved in a "results" folder.
+(node.exe is the official, digitally signed Node.js program that runs the game.)

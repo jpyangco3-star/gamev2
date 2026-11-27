@@ -1,0 +1,3 @@
+2026-11-27T14:27:47.276Z  starting Barangay Mayhem v1.1 | node v22.23.5 | linux x64 | exe /opt/node22/bin/node | cwd /home/claude/deploy/barangay-mayhem
+2026-11-27T14:27:47.334Z  game server module loaded
+2026-11-27T14:27:47.335Z  listening on port 4321, LAN 192.0.2.2

@@ -1,0 +1,37 @@
+BARANGAY MAYHEM - PUT IT ONLINE (free, about 15 minutes)
+=========================================================
+Result: one permanent link like https://barangay-mayhem.onrender.com
+Anyone can join from any phone, any Wi-Fi or mobile data. No laptop server needed.
+
+PART A - GitHub (stores the files)
+1. Go to github.com and sign up / sign in.
+2. Click "+" (top right) -> New repository.
+   Name: barangay-mayhem   |  Public  |  click "Create repository".
+3. On the new page click "uploading an existing file".
+4. Open the extracted "barangay-mayhem" folder on your laptop, select EVERYTHING
+   inside it (game folder, package.json, render.yaml, etc.) and drag it into the
+   GitHub page. Wait until all files finish uploading.
+5. Click "Commit changes".
+
+PART B - Render (runs the game online)
+6. Go to render.com -> "Get Started" -> sign up WITH GITHUB.
+7. Click "New +" -> "Web Service" -> connect your GitHub -> pick "barangay-mayhem".
+8. Fill in:
+     Language / Runtime : Node
+     Build Command      : echo done
+     Start Command      : node game/server.js
+     Instance Type      : Free
+9. Click "Deploy Web Service". Wait 2-5 minutes until it says "Live".
+10. Your link is shown at the top, e.g. https://barangay-mayhem.onrender.com
+
+PART C - Play
+11. On the laptop / TV open:      https://YOUR-LINK.onrender.com/host
+12. Phones scan the QR code, or open: https://YOUR-LINK.onrender.com/play
+13. Press SPACE on the host screen to start.
+
+TIPS
+- Free plan sleeps after 15 minutes unused. Open the /host link about
+  2 minutes before playing so it wakes up (first load can take ~1 minute).
+- Saved scores (results) are not kept on the free plan after it restarts.
+- Test the link on mobile data before the event, in case a company Wi-Fi
+  blocks onrender.com.

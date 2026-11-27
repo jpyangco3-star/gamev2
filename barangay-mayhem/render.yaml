@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: barangay-mayhem
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node game/server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: OPEN_BROWSER
+        value: "0"
