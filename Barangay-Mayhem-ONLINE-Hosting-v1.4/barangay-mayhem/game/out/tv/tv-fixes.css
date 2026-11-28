@@ -1,0 +1,80 @@
+/* Barangay Mayhem - TV fixes v2: square QR, calmer background, cleaner story screen */
+
+/* ---------- QR code: always a perfect square, crisp on TVs ---------- */
+.bm-qr-box { flex: 0 0 auto !important; }
+.bm-qr {
+  display: block;
+  width: 18rem !important;
+  height: 18rem !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- Calmer background (less dizzy) ---------- */
+.banderitas-g, .sizzle, .trike, .bounce-ball { animation: none !important; }
+.cloud { animation-duration: 180s !important; }
+.jeep { animation-duration: 60s !important; }
+.flag { animation-duration: 5s !important; }
+.star, .bulb, .tree-glow, .pulse-soft { animation-duration: 3s !important; }
+.lantern-sway { animation-duration: 4s !important; }
+.lm-inner { animation-duration: 1.2s !important; }
+.lm-boom { animation-duration: 1.6s !important; }
+.char-arm-r { animation-duration: .9s !important; }
+.fever-glow { animation: hue 14s linear infinite !important; }
+.bm-sound-chip, .animate-bounce { animation: none !important; }
+.title.animate-pulse { animation: none !important; }
+/* gentler versions of the shared keyframes (later definitions win) */
+@keyframes twinkle { to { opacity: .65; } }
+@keyframes shake {
+  25% { transform: translate(-3px, 1px); }
+  75% { transform: translate(3px, -1px); }
+}
+@keyframes flag { 50% { transform: skewY(2deg) scaleX(.98); } }
+@keyframes sway { 50% { transform: rotate(2deg); } }
+
+/* ---------- Story screen: one big line at a time ---------- */
+.bm-story .bm-line {
+  display: none;
+  font-size: 2.6rem;
+  line-height: 1.25;
+}
+body:not([data-bm-line]) .bm-story .bm-line[data-i="0"],
+body[data-bm-line="0"] .bm-story .bm-line[data-i="0"],
+body[data-bm-line="1"] .bm-story .bm-line[data-i="1"],
+body[data-bm-line="2"] .bm-story .bm-line[data-i="2"],
+body[data-bm-line="3"] .bm-story .bm-line[data-i="3"],
+body[data-bm-line="4"] .bm-story .bm-line[data-i="4"],
+body[data-bm-line="5"] .bm-story .bm-line[data-i="5"],
+body[data-bm-line="6"] .bm-story .bm-line[data-i="6"],
+body[data-bm-line="7"] .bm-story .bm-line[data-i="7"],
+body[data-bm-line="8"] .bm-story .bm-line[data-i="8"],
+body[data-bm-line="9"] .bm-story .bm-line[data-i="9"],
+body[data-bm-line="done"] .bm-story:not(.bm-has-howto) .bm-line:last-child { display: block; }
+
+/* "how to play" chips only appear after the story has been told */
+.bm-story .bm-howto { display: none !important; }
+body[data-bm-line="done"] .bm-story .bm-howto { display: flex !important; }
+.bm-story .bm-howto > div { font-size: 1.5rem; }
+
+.bm-story .bm-countdown { font-size: .9rem; opacity: .6; }
+
+/* ---------- Stage scaled to fit the TV: viewport units inside the stage use the 1920x1080 design size ---------- */
+.bm-fit [data-bm-fit] .h-screen { height: 1080px !important; }
+.bm-fit [data-bm-fit] .min-h-screen { min-height: 1080px !important; }
+.bm-fit [data-bm-fit] .max-h-\[88vh\] { max-height: 950px !important; }
+.bm-fit [data-bm-fit] .min-h-\[52vh\] { min-height: 562px !important; }
+.bm-fit [data-bm-fit] .min-h-\[60vh\] { min-height: 648px !important; }
+.bm-fit [data-bm-fit] .w-\[68vw\] { width: 1306px !important; }
+.bm-fit [data-bm-fit] .w-\[72vw\] { width: 1382px !important; }
+.bm-fit [data-bm-fit] .max-w-\[90vw\] { max-width: 1728px !important; }
+
+/* ---------- Story card stays balanced on every browser ---------- */
+html.bm-big { font-size: 16px !important; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.bm-story { max-height: 900px; }
+.bm-story > .flex-1 { min-width: 0; flex: 1 1 0%; }
+.bm-story > .shrink-0 { flex: 0 1 auto !important; max-width: 38%; overflow: hidden; }
+.bm-story > .shrink-0 > * { max-width: 100%; }
+.bm-story .text-\[9rem\], .bm-story .text-8xl { font-size: 6rem !important; line-height: 1 !important; white-space: nowrap; }
