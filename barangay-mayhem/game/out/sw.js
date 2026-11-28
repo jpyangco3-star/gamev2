@@ -1,5 +1,5 @@
 /* Barangay Mayhem service worker: cache-first for static assets, network-first for pages. Never caches Socket.IO. */
-const CACHE = 'bm-v1';
+const CACHE = 'bm-v2';
 const SHELL = ['/play', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });

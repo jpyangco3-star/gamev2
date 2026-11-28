@@ -35,3 +35,14 @@ TIPS
 - Saved scores (results) are not kept on the free plan after it restarts.
 - Test the link on mobile data before the event, in case a company Wi-Fi
   blocks onrender.com.
+
+UPDATE v1.2 (TV fixes)
+- QR code stays a perfect square on any TV browser (Android TV, LG, Samsung) and the
+  whole host screen now scales to fit the TV. QR now always points to your Render link.
+- Calmer background (slower clouds/jeepney, no swaying bunting, no fast flashing).
+- Story is read aloud by the best natural voice the device has, line by line, and the
+  screen shows only ONE story line at a time. Click once on the host screen to allow sound.
+- Best voice: open /host in Microsoft Edge or Chrome on a laptop connected to the TV (HDMI).
+  Many smart-TV browsers have no voice engine; the story still steps through on screen.
+- To update Render: upload these files to the same GitHub repo (replace all) -> Render
+  redeploys automatically (or click "Manual Deploy" -> "Deploy latest commit").

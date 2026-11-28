@@ -29133,7 +29133,7 @@ var require_room = __commonJS({
         this.plan = content_1.CHAPTERS.filter((c) => this.settings.chapters[c.id]).map((c) => c.id);
         if (!this.plan.length)
           throw new Error("Turn on at least one chapter in Settings");
-        this.setPhase("prologue", 22e3);
+        this.setPhase("prologue", 26e3);
         this.fx({ type: "narrate", lines: content_1.PROLOGUE });
         this.emitState();
       }
@@ -29159,7 +29159,7 @@ var require_room = __commonJS({
         this.chapterIdx = i;
         this.chapter = null;
         const def = content_1.CHAPTER_MAP[this.plan[i]];
-        this.setPhase("cutscene", 2e4);
+        this.setPhase("cutscene", 26e3);
         this.fx({ type: "narrate", lines: [`Chapter ${def.no}. ${def.title}.`, ...def.story] });
         this.emitState();
       }
@@ -29761,7 +29761,7 @@ var require_standalone = __commonJS({
     var room_1 = require_room();
     var PACKAGED = !!process.pkg;
     var PORT = Number(process.env.PORT) || 3e3;
-    var PUBLIC_URL = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+    var PUBLIC_URL = (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/$/, "");
     var OUT = [path_1.default.join(__dirname, "out"), path_1.default.join(__dirname, "..", "..", "out")].find((d) => fs_1.default.existsSync(path_1.default.join(d, "host.html"))) || path_1.default.join(__dirname, "out");
     var BASE_DIR = PACKAGED ? path_1.default.dirname(process.execPath) : process.cwd();
     var MIME = { ".html": "text/html; charset=utf-8", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain", ".woff2": "font/woff2" };
@@ -29816,12 +29816,14 @@ var require_standalone = __commonJS({
       res.setHeader("content-type", MIME[path_1.default.extname(f)] || "application/octet-stream");
       if (url.startsWith("/_next/static/"))
         res.setHeader("cache-control", "public, max-age=31536000, immutable");
+      else
+        res.setHeader("cache-control", "no-cache");
       res.end(fs_1.default.readFileSync(f));
     });
     var io = new socket_io_1.Server(server, { path: "/socket.io", pingInterval: 1e4, pingTimeout: 15e3, maxHttpBufferSize: 2e5 });
     var manager = new room_1.Manager(io, {
       joinUrl,
-      qr: (u) => qrcode_1.default.toDataURL(u, { margin: 1, width: 520, color: { dark: "#14213d", light: "#ffffff" } }),
+      qr: (u) => qrcode_1.default.toDataURL(u, { margin: 2, width: 640, errorCorrectionLevel: "M", color: { dark: "#000000", light: "#ffffff" } }),
       saveDir: process.env.SAVE_RESULTS === "0" ? null : path_1.default.join(BASE_DIR, "results")
     });
     io.on("connection", (s) => manager.bind(s));
